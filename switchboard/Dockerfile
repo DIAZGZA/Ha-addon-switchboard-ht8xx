@@ -1,11 +1,14 @@
-FROM ghcr.io/hassio-addons/base-python:16.1.4
+ARG BUILD_FROM=ghcr.io/home-assistant/aarch64-base:latest
+FROM $BUILD_FROM
 
 WORKDIR /app
-COPY switchboard.py .
 
-RUN pip install requests
+RUN apk add --no-cache python3 py3-pip && \
+    pip3 install --no-cache-dir --break-system-packages requests
 
-COPY run.sh .
-RUN chmod a+x ./run.sh
+COPY switchboard.py /app/switchboard.py
+COPY run.sh /run.sh
 
-CMD [ "./run.sh" ]
+RUN chmod a+x /run.sh
+
+CMD [ "/run.sh" ]
