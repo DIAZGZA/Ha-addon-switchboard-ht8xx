@@ -1,3 +1,5 @@
 #!/usr/bin/with-contenv bashio
 
-python switchboard.py
+export PORT=$(bashio::config 'port')
+
+python3 /app/switchboard.py
