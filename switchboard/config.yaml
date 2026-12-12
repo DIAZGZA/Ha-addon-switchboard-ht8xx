@@ -1,7 +1,8 @@
-name: "Switchboard (Custom)"
-version: "1.0.1"
-slug: "switchboard_HT8xx"
+name: "Switchboard"
 description: "Inspects Grandstream ATAs syslog for incoming call events."
+version: "1.0.1"
+slug: "switchboard"
+url: "https://github.com/DIAZGZA/Ha-addon-switchboard-ht8xx"
 arch:
   - aarch64
   - amd64
@@ -10,7 +11,10 @@ arch:
   - i386
 host_network: true
 init: false
+homeassistant_api: true
 options:
+  webhook_name: "incoming_call"
   port: 1514
 schema:
+  webhook_name: str
   port: port
