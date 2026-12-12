@@ -6,7 +6,7 @@ import re
 import requests
 
 WEBHOOK_NAME = os.getenv("webhook_name", "incoming_call")
-PORT = 514
+PORT = int(os.getenv("port", 514))
 
 sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 sock.bind(('', PORT))
@@ -14,7 +14,7 @@ sock.bind(('', PORT))
 logger = logging.getLogger("switchboard")
 logging.basicConfig(level=logging.DEBUG)
 
-logger.info("Listening for Grandstream messages, set your ATA syslog address to the IP of your Home Assistant instance...")
+logger.info(f"Listening for Grandstream messages on port {PORT}, set your ATA syslog address to IP:{PORT} of your Home Assistant instance...")
 
 while True:
     data, addr = sock.recvfrom(4096)
@@ -38,7 +38,7 @@ while True:
         "Authorization": f"Bearer {os.environ['SUPERVISOR_TOKEN']}"
     }
     try:
-        requests.post("http://supervisor/core/api/webhook/"+ WEBHOOK_NAME, headers=headers, json={"phone_number": phone_number, "caller_name": caller_name})
+        requests.post("http://supervisor/core/api/webhook/" + WEBHOOK_NAME, headers=headers, json={"phone_number": phone_number, "caller_name": caller_name})
         logger.info(f"Sent webhook to endpoint {WEBHOOK_NAME}")
     except Exception as e:
-        logger.error(f"Failed to send webhook to endpoint {WEBHOOK_NAME}")
+        logger.error(f"Failed to send webhook to endpoint {WEBHOOK_NAME}: {e}")
