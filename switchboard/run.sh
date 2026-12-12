@@ -1,5 +1,7 @@
 #!/usr/bin/with-contenv bashio
 
-export PORT=$(bashio::config 'port')
+export webhook_name=$(bashio::config 'webhook_name')
+export port=$(bashio::config 'port')
 
-python3 /app/switchboard.py
+bashio::log.info "Starting Switchboard on UDP port ${port}..."
+python3 -u /app/switchboard.py
