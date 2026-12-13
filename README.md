@@ -9,6 +9,10 @@ Complemento para Home Assistant OS que supervisa los registros Syslog de adaptad
 * Serie Grandstream HT8xx (HT801, HT802, HT812, HT813, HT814, HT818, HT841 y HT881).
 
 ## Instalación en Home Assistant OS
+
+[![Añadir repositorio a Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://home-assistant.io)
+
+
 1. Abre Home Assistant y ve a **Ajustes > Complementos > Tienda de complementos**.
 2. Pulsa el menú superior derecho (**⋮**) y selecciona **Repositorios**.
 3. Añade esta URL:
