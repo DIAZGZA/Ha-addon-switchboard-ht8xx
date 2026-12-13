@@ -1,65 +1,30 @@
-<div align="center">
 
-# switchboard
+# Switchboard Grandstream HT8xx
 
-#### A syslog monitor to relay incoming call events from a Grandstream ATA to Home Assistant
+Complemento para Home Assistant OS que supervisa los registros Syslog de adaptadores telefónicos Grandstream ATA y envía un aviso mediante webhook cuando entra una llamada.
 
-[![](https://img.shields.io/github/license/noahhusby/switchboard)](https://github.com/noahhusby/switchboard/blob/main/LICENSE)
+*(Basado en el proyecto original de noahhusby, adaptado para permitir configurar el puerto UDP desde la interfaz gráfica de Home Assistant).*
 
-</div>
+## Dispositivos compatibles
+* Serie Grandstream HT8xx (HT801, HT802, HT812, HT813, HT814, HT818, HT841 y HT881).
 
-This is a Home Assistant add-on that listens for incoming calls on Grandstream ATAs and redirects the request to a Home Assistant webhook. This project was created to be able to display the incoming calls on my LG TVs using the notify service.
+## Instalación en Home Assistant OS
+1. Abre Home Assistant y ve a **Ajustes > Complementos > Tienda de complementos**.
+2. Pulsa el menú superior derecho (**⋮**) y selecciona **Repositorios**.
+3. Añade esta URL:
+   `https://github.com`
+4. Pulsa **Añadir**, busca **Switchboard Grandstream HT8xx** en la tienda e instálalo.
 
-## Supported Devices
-- Grandstream HT801
-- Grandstream HT801 v2
-- Grandstream HT802
-- Grandstream HT802 v2
-- Grandstream HT812
-- Grandstream HT812 v2
-- Grandstream HT813
-- Grandstream HT814
-- Grandstream HT814 v2
-- Grandstream HT818
-- Grandstream HT818 v2
-- Grandstream HT841/HT881
+## Configuración del complemento
+1. Entra en la pestaña **Configuración** del complemento instalado.
+2. Define el **puerto UDP** que deseas utilizar (por defecto `1514`, para evitar conflictos con el puerto `514` del sistema) y el nombre del webhook (`incoming_call`).
+3. Guarda los cambios e inicia el complemento.
 
-## Installation
+## Configuración del adaptador Grandstream ATA
+1. Accede al panel web de tu adaptador Grandstream mediante su dirección IP.
+2. Ve al apartado **Advanced Settings** (o configuración de mantenimiento/Syslog).
+3. En el campo **Syslog Server**, escribe la IP de tu servidor Home Assistant seguida de dos puntos y el puerto elegido (ejemplo: `192.168.1.50:1514`).
+4. Guarda y aplica los ajustes en el adaptador.
 
-> [!IMPORTANT]  
-> Only Home Assistant OS is supported for this addon. The Dockerfile and program can be reworked to run as a seperate docker container as well, but that is not a supported installation method.
-
-### Install the addon
-1. Manually copy the files in the `/switchboard` directory to the `/addons` folder in your local Home Assistant installation. 
-2. Navigate to the Addons menu, click refresh and install.
-
-### Configure the ATA
-1. Login to your Grandstream ATA. 
-2. Under `Advanced Settings`, scroll down to the Syslog box and enter the IP address of your Home Assistant instance.
-
-### Create an automation to be executed on incoming call
-
-Example automation:
-
-```yaml
-alias: TV Phone
-description: ""
-triggers:
-  - trigger: webhook
-    allowed_methods:
-      - POST
-      - PUT
-    local_only: false
-    webhook_id: incoming_call
-actions:
-  - action: notify.basement_tv
-    metadata: {}
-    data:
-      message: |
-        {% if trigger.json.caller_name is defined %}
-          Incoming call from: {{ trigger.json.caller_name }} ({{ trigger.json.phone_number }})
-        {% else %}
-          Incoming call from: {{ trigger.json.phone_number }}
-        {% endif %}
-mode: single
-```
+## Ejemplo de automatización
+Puedes crear una automatización en Home Assistant que reaccione al webhook `incoming_call` y muestre una notificación en tu móvil o televisor con las variables `{{ trigger.json.caller_name }}` y `{{ trigger.json.phone_number }}`.
