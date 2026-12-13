@@ -1,7 +1,7 @@
 name: "Switchboard"
 description: "Inspects Grandstream ATAs syslog for incoming call events."
 version: "1.0.1"
-slug: "switchboard"
+slug: "switchboard_grandstream_ht8xx"
 url: "https://github.com/DIAZGZA/Ha-addon-switchboard-ht8xx"
 arch:
   - aarch64
