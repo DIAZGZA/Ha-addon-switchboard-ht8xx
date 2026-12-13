@@ -10,7 +10,7 @@ Complemento para Home Assistant OS que supervisa los registros Syslog de adaptad
 
 ## Instalación en Home Assistant OS
 
-[![Añadir repositorio a Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://home-assistant.io)
+[![Abrir tu instancia de Home Assistant y mostrar el diálogo para agregar un repositorio de add-ons con una URL específica ya rellenada.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FDIAZGZA%2FHa-addon-switchboard-ht8xx)
 
 
 1. Abre Home Assistant y ve a **Ajustes > Complementos > Tienda de complementos**.
